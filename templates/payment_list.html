@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Payment List</h2>
+
+<table border="1" cellpadding="10">
+
+    <tr>
+        <th>ID</th>
+        <th>Order</th>
+        <th>Amount</th>
+        <th>Payment Method</th>
+        <th>Status</th>
+        <th>Payment Date</th>
+        <th>Action</th>
+    </tr>
+
+    {% for payment in payments %}
+
+    <tr>
+        <td>{{ payment.id }}</td>
+        <td>{{ payment.order }}</td>
+        <td>{{ payment.amount }}</td>
+        <td>{{ payment.payment_method }}</td>
+        <td>{{ payment.status }}</td>
+        <td>{{ payment.payment_date }}</td>
+        <td>
+    <a href="{% url 'edit_payment' payment.id %}">Edit</a> |
+    <a href="{% url 'delete_payment' payment.id %}">Delete</a>
+</td>
+    </tr>
+
+    {% empty %}
+
+    <tr>
+        <td colspan="6">No Payments Found</td>
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+{% endblock %}

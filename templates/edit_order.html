@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Edit Order</h2>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <label>Product Name</label>
+    <input type="text" name="product_name"
+           value="{{ order.product_name }}" required>
+
+    <br><br>
+
+    <label>Quantity</label>
+    <input type="number" name="quantity"
+           value="{{ order.quantity }}" min="1" required>
+
+    <br><br>
+
+    <label>Price</label>
+    <input type="number" name="price"
+           value="{{ order.price }}" step="0.01" min="0" required>
+
+    <br><br>
+
+    <label>Status</label>
+    <select name="status">
+        {% for value, label in order.STATUS_CHOICES %}
+        <option value="{{ value }}"
+            {% if order.status == value %}selected{% endif %}>
+            {{ label }}
+        </option>
+        {% endfor %}
+    </select>
+
+    <br><br>
+
+    <button type="submit">Update Order</button>
+</form>
+
+{% endblock %}

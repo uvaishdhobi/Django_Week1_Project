@@ -1,0 +1,128 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Home - My Website{% endblock %}
+
+{% block content %}
+
+<!-- 1. Main Banner -->
+<section class="hero">
+    <div class="hero-content">
+        <h1>Welcome to My Website</h1>
+        <p>
+            We provide quality services and
+            the best solutions for our customers.
+        </p>
+        <a href="{% url 'contact' %}" class="btn">
+            Contact Us
+        </a>
+    </div>
+</section>
+
+
+<!-- 2. Introduction -->
+<section class="intro">
+    <h2>About Our Website</h2>
+    <p>
+        Welcome to our website. Our goal is to provide
+        reliable services and make our customers happy.
+        We focus on quality, trust and customer satisfaction.
+    </p>
+</section>
+
+
+<!-- 3. Services -->
+<section class="services" id="services">
+    <h2>Our Services</h2>
+
+    <div class="service-container">
+
+        <div class="service-box">
+            <h3>Web Development</h3>
+            <p>We create useful and user-friendly websites.</p>
+        </div>
+
+        <div class="service-box">
+            <h3>Customer Support</h3>
+            <p>We provide support to our customers.</p>
+        </div>
+
+        <div class="service-box">
+            <h3>Online Services</h3>
+            <p>We provide convenient online services.</p>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- 4. Benefits -->
+<section class="benefits">
+    <h2>Why Choose Us?</h2>
+
+    <ul>
+        <li>Quality Services</li>
+        <li>Customer Satisfaction</li>
+        <li>Easy Communication</li>
+        <li>Reliable Support</li>
+    </ul>
+</section>
+
+
+<!-- 5. Process -->
+<section class="process">
+    <h2>How It Works</h2>
+
+    <div class="process-container">
+        <div>
+            <h3>01. Contact</h3>
+            <p>Contact us for your requirements.</p>
+        </div>
+
+        <div>
+            <h3>02. Discussion</h3>
+            <p>We understand your requirements.</p>
+        </div>
+
+        <div>
+            <h3>03. Service</h3>
+            <p>We provide the required service.</p>
+        </div>
+    </div>
+</section>
+
+
+<!-- 6. Pricing -->
+<section class="pricing">
+    <h2>Our Pricing</h2>
+    <p>Contact us to know more about our service pricing.</p>
+
+    <a href="{% url 'contact' %}" class="btn">
+        Get Pricing Details
+    </a>
+</section>
+
+
+<!-- 7. FAQ -->
+<section class="faq">
+    <h2>Frequently Asked Questions</h2>
+
+    <h3>How can I contact you?</h3>
+    <p>You can contact us through our contact page.</p>
+
+    <h3>How can I get your services?</h3>
+    <p>Contact us and share your requirements.</p>
+</section>
+
+
+<!-- 8. Contact CTA -->
+<section class="contact-cta">
+    <h2>Ready to Get Started?</h2>
+    <p>Contact us today for more information.</p>
+
+    <a href="{% url 'contact' %}" class="btn">
+        Contact Now
+    </a>
+</section>
+
+{% endblock %}

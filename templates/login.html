@@ -1,0 +1,32 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Login - My Website{% endblock %}
+
+{% block content %}
+
+<section class="account-section">
+
+    <h2>Customer Login</h2>
+
+    <p>Welcome back! Please login to your account.</p>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <label>Email Address</label>
+        <input type="email" name="email" placeholder="Enter your email">
+
+        <label>Password</label>
+        <input type="password" name="password" placeholder="Enter password">
+
+        <button type="submit">Login</button>
+    </form>
+
+    <p>Don't have an account?
+        <a href="{% url 'register' %}">Register Here</a>
+    </p>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Edit Payment</h2>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <label>Amount</label>
+    <input type="number" name="amount"
+           value="{{ payment.amount }}"
+           step="0.01" min="0" required>
+
+    <br><br>
+
+    <label>Payment Method</label>
+
+    <select name="payment_method">
+        <option value="Cash"
+        {% if payment.payment_method == 'Cash' %}selected{% endif %}>
+            Cash
+        </option>
+
+        <option value="UPI"
+        {% if payment.payment_method == 'UPI' %}selected{% endif %}>
+            UPI
+        </option>
+
+        <option value="Card"
+        {% if payment.payment_method == 'Card' %}selected{% endif %}>
+            Card
+        </option>
+
+        <option value="Bank Transfer"
+        {% if payment.payment_method == 'Bank Transfer' %}selected{% endif %}>
+            Bank Transfer
+        </option>
+    </select>
+
+    <br><br>
+
+    <label>Status</label>
+
+    <select name="status">
+        <option value="Pending"
+        {% if payment.status == 'Pending' %}selected{% endif %}>
+            Pending
+        </option>
+
+        <option value="Completed"
+        {% if payment.status == 'Completed' %}selected{% endif %}>
+            Completed
+        </option>
+
+        <option value="Failed"
+        {% if payment.status == 'Failed' %}selected{% endif %}>
+            Failed
+        </option>
+    </select>
+
+    <br><br>
+
+    <button type="submit">Update Payment</button>
+
+</form>
+
+{% endblock %}
